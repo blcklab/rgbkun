@@ -59,7 +59,8 @@
     "check": "npm run typecheck && npm run build && npm test && npm run verify:package && npm run verify:consumer",
     "pack:check": "npm pack --dry-run",
     "verify:package": "node scripts/verify-package.mjs",
-    "verify:consumer": "node scripts/verify-consumer.mjs"
+    "verify:consumer": "node scripts/verify-consumer.mjs",
+    "demo": "npm run build && node scripts/demo-server.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

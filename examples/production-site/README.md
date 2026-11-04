@@ -6,11 +6,10 @@ From the repository root:
 
 ```bash
 npm ci
-npm run build
-python -m http.server 8000
+npm run demo
 ```
 
-On Windows you can use `py -m http.server 8000` for the final command. Open `http://localhost:8000/examples/production-site/`.
+Open `http://localhost:8000/examples/production-site/`. The command builds the TypeScript engine and starts a local Node.js server. It works on Windows, macOS, and Ubuntu without Python, Vite, or another development-server package. Press `Ctrl+C` to stop it. To change the port: `npm run demo -- --port 9000`.
 
 The example imports the built RGBKun files from `dist/` so you can run it without a bundler. Keep the whole `dist/` tree available and serve it over HTTP rather than opening `index.html` using `file://`.
 

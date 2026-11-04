@@ -6,6 +6,7 @@ This changelog covers RGBKun's public lighting engine. Entries describe source v
 
 ## 1.0.0 — First stable release
 
+- Add `npm run demo`: a local, zero-dependency Node.js HTTP server that builds and serves the playground and Vanilla JS website. Update public documentation to remove Python setup instructions. The server is excluded from npm publishing.
 - Release under the new **`@blcklab/rgbkun`** name, with updated TypeScript type names and CSS implementation prefixes; the lighting behavior and factory methods are unchanged.
 - Provide six lighting surfaces: lightbars, borders, glow, backgrounds, ambient fields, and animated text.
 - Support directional underglow with a smooth, transparent far edge; customizable palettes, weighted color stops, interactions, synchronization, and lifecycle controls.

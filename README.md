@@ -100,17 +100,20 @@ For a site without a bundler, build and host the **complete** `dist/` directory,
 - [Upgrading](docs/migration.md) — moving from the release candidates to 1.0
 - [Changelog](CHANGELOG.md)
 
-## Run the examples locally
+## Run the demos locally
+
+With Node.js 20 or newer, clone or extract the source repository, then run:
 
 ```bash
 npm ci
-npm run check
-python -m http.server 8000
+npm run demo
 ```
 
-In Windows PowerShell, you can use `py -m http.server 8000`. Open [the playground](http://localhost:8000/demo/) or [the complete example site](http://localhost:8000/examples/production-site/).
+Open the [interactive playground](http://localhost:8000/demo/), the [directional underglow example](http://localhost:8000/demo/edge.html), or the [complete website](http://localhost:8000/examples/production-site/).
 
-`npm run check` typechecks, builds, runs unit tests, verifies the npm package, and tests its exported TypeScript types. No Python Playwright or browser automation is needed for that check.
+`npm run demo` builds RGBKun and starts a tiny local HTTP server using only Node.js built-ins. **No Python, Vite, Playwright, or additional server dependencies are needed.** Press `Ctrl+C` to stop it. If port 8000 is already occupied, use `npm run demo -- --port 9000` and open the same paths on port 9000.
+
+The demo server is a development convenience included in the source repository, **not** part of the published npm package. It serves only `/demo/`, `/examples/production-site/`, and `/dist/`. For a separate quality check, run `npm run check`.
 
 RGBKun uses browser CSS and is designed for modern web projects. Browser rendering, particularly masks and large blurred areas, may differ by platform; Firefox, Safari and physical-device coverage have not been fully certified.
 

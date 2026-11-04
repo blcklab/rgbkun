@@ -12,4 +12,4 @@ If you're new, start with [Getting started](getting-started.md). You only need a
 - [Compatibility](compatibility.md) — browser support and testing limitations
 - [Upgrading](migration.md) — upgrading from release candidates to 1.0
 
-The source repository also includes a [live playground](../demo/) and a [full Vanilla JS example](../examples/production-site/). These are not shipped in the npm package.
+The source repository also includes a [live playground](../demo/) and a [full Vanilla JS example](../examples/production-site/). From the repository root, run `npm ci` then **`npm run demo`** to build and serve both at `http://localhost:8000/`. The development server uses Node.js built-ins only. Demos and server scripts are not shipped in the npm package.

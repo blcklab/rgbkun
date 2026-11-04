@@ -73,6 +73,19 @@ Build RGBKun from its source, then serve the entire `dist/` directory:
 
 Don't copy only `dist/index.js`; its other JavaScript modules live in adjacent directories. Use an HTTP server rather than opening an HTML file directly with `file://`.
 
+## Try the included demos
+
+From the RGBKun **source repository** (not from a consuming project's `node_modules` folder):
+
+```bash
+npm ci
+npm run demo
+```
+
+The command builds RGBKun and starts a local server using Node.js alone. Open `http://localhost:8000/demo/` for the playground or `http://localhost:8000/examples/production-site/` for the complete website. Press `Ctrl+C` to stop it. To use a different port, run `npm run demo -- --port 9000`.
+
+You don't need Python, browser automation or a framework. The development server is not shipped in the npm distribution.
+
 ## Next steps
 
 See [Examples](recipes.md) for natural underglow, glowing cards, ambient backgrounds, and RGB text. The [API reference](api.md) describes every option, including `glow.extent`, motion, and color palettes.

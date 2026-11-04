@@ -35,3 +35,9 @@ If you're using plain HTML without a bundler, serve the whole built `dist/` dire
 Use Node.js 20, 22 or 24, run `npm ci`, then `npm run check` from the project root. The installed-consumer test starts TypeScript through Node instead of directly spawning the Windows `tsc.cmd` wrapper, so spaces in file paths are supported. No browser testing setup is needed.
 
 If the issue persists, the complete terminal output and the exact command are the most useful details to include in a bug report.
+
+## The demo won't open
+
+From the source repository, run `npm ci` and then `npm run demo`. The command builds the compiled `dist/` files before starting a local Node.js server. Visit `http://localhost:8000/demo/`; do not open `demo/index.html` using `file://`.
+
+If port 8000 is already in use, run `npm run demo -- --port 9000` and open `http://localhost:9000/demo/`. If the browser reports a connection failure, check that the terminal is still running; stop it with `Ctrl+C` when finished. The server only binds to your own computer by default. No Python installation is required.

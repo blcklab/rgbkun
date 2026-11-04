@@ -52,6 +52,6 @@ You can import RGBKun on the server, but create effects only after a browser DOM
 
 ## Try a complete site
 
-The repository includes a [full Vanilla JS example](../examples/production-site/) with a header accent, ambient hero, text lighting, interactive cards, and natural section underglow. Build first, then serve the repository root over HTTP to preview it.
+The repository includes a [full Vanilla JS example](../examples/production-site/) with a header accent, ambient hero, text lighting, interactive cards, and natural section underglow. From the repository root run `npm ci` and `npm run demo`, then open `http://localhost:8000/examples/production-site/`. This built-in Node.js demo server is for local previews, not production deployment.
 
 For browser behavior and limitations, see [Compatibility](compatibility.md).
