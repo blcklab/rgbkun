@@ -1,0 +1,168 @@
+/* RGBKun — scoped decorative layers; no global resets. */
+.rgbkun,
+.rgbkun * {
+  box-sizing: border-box;
+}
+.rgbkun {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  border-radius: inherit;
+  overflow: visible;
+}
+.rgbkun--line {
+  border-radius: 999px;
+}
+.rgbkun__track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.rgbkun__track--projection {
+  overflow: hidden;
+  border-radius: 0;
+  /* The mask reaches fully transparent at the far edge, before clipping. */
+  -webkit-mask-image: var(--rgbkun-projection-mask, none);
+  mask-image: var(--rgbkun-projection-mask, none);
+}
+/* Hover and pointer are opt-in; normal effects have no active interaction layer. */
+.rgbkun__track--interaction {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  filter: brightness(1.55) saturate(1.35);
+}
+.rgbkun[data-interaction-active="true"] .rgbkun__track--interaction {
+  opacity: var(--rgbkun-interaction-opacity, .75);
+}
+.rgbkun__spot-mask {
+  position: absolute;
+  display: block;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.rgbkun[data-interaction="pointer"] .rgbkun__spot-mask {
+  -webkit-mask-image: radial-gradient(circle var(--rgbkun-interaction-radius, 140px) at var(--rgbkun-pointer-x, 50%) var(--rgbkun-pointer-y, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rgbkun-interaction-radius, 140px) at var(--rgbkun-pointer-x, 50%) var(--rgbkun-pointer-y, 50%), #000 0%, transparent 100%);
+}
+.rgbkun__track--solid {
+  opacity: var(--rgbkun-intensity, 1);
+}
+.rgbkun__track--glow {
+  filter: blur(var(--rgbkun-blur, 10px));
+  opacity: var(--rgbkun-glow-opacity, .45);
+}
+.rgbkun--border .rgbkun__track:not(.rgbkun__track--projection) {
+  padding: var(--rgbkun-thickness, 2px);
+  /* Subtract the content box, leaving a precise border-width ring. */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.rgbkun__color {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 200%;
+  background-repeat: no-repeat;
+  animation-duration: 8000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.rgbkun[data-axis="y"] .rgbkun__color {
+  height: 200%;
+  width: 100%;
+}
+.rgbkun[data-motion="flow"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-flow-x;
+  will-change: transform;
+}
+.rgbkun[data-motion="flow"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-flow-y;
+  will-change: transform;
+}
+.rgbkun[data-motion="wave"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-flow-x, rgbkun-wave;
+  will-change: transform, opacity;
+}
+.rgbkun[data-motion="wave"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-flow-y, rgbkun-wave;
+  will-change: transform, opacity;
+}
+/* Drift moves a large ambient field gently in both directions and returns to origin. */
+.rgbkun[data-motion="drift"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-drift-x;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+.rgbkun[data-motion="drift"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-drift-y;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+.rgbkun[data-motion="pulse"] .rgbkun__color {
+  animation-name: rgbkun-pulse;
+  animation-timing-function: ease-in-out;
+}
+.rgbkun[data-motion="breathe"] .rgbkun__color {
+  animation-name: rgbkun-breathe;
+  animation-timing-function: ease-in-out;
+}
+.rgbkun[data-motion="static"] .rgbkun__color {
+  animation: none;
+}
+.rgbkun[data-paused="true"] .rgbkun__color {
+  animation-play-state: paused;
+  will-change: auto;
+}
+@keyframes rgbkun-flow-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes rgbkun-flow-y {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes rgbkun-wave {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+@keyframes rgbkun-drift-x {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-7%, 2%, 0); }
+}
+@keyframes rgbkun-drift-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(2%, -7%, 0); }
+}
+/* Text rendering uses native background-clip, rather than copying user content. */
+@keyframes rgbkun-text-flow-x { from { background-position: 0% 0%; } to { background-position: 100% 0%; } }
+@keyframes rgbkun-text-flow-y { from { background-position: 0% 0%; } to { background-position: 0% 100%; } }
+@keyframes rgbkun-text-drift-x { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 14% 0%; } }
+@keyframes rgbkun-text-drift-y { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 0% 14%; } }
+@keyframes rgbkun-text-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes rgbkun-text-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes rgbkun-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+@keyframes rgbkun-breathe {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rgbkun__track--interaction { transition: none !important; }
+  [data-rgbkun-text="true"] { animation: none !important; }
+  .rgbkun__color {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

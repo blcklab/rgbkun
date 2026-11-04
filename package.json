@@ -1,0 +1,78 @@
+{
+  "name": "@blcklab/rgbkun",
+  "version": "1.0.0",
+  "description": "Dependency-free, framework-agnostic RGB lighting effects for the web.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "rgbkun",
+    "rgb",
+    "lightbar",
+    "lighting",
+    "gradient",
+    "animation",
+    "typescript",
+    "effects"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": [
+    "./dist/styles/rgbkun.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./color": {
+      "types": "./dist/color/index.d.ts",
+      "default": "./dist/color/index.js"
+    },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "default": "./dist/motion/index.js"
+    },
+    "./styles.css": "./dist/styles/rgbkun.css",
+    "./effects": {
+      "types": "./dist/effects/index.d.ts",
+      "default": "./dist/effects/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run typecheck && npm run build && npm test && npm run verify:package && npm run verify:consumer",
+    "pack:check": "npm pack --dry-run",
+    "verify:package": "node scripts/verify-package.mjs",
+    "verify:consumer": "node scripts/verify-consumer.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blcklab/rgbkun.git"
+  },
+  "homepage": "https://github.com/blcklab/rgbkun#readme",
+  "bugs": {
+    "url": "https://github.com/blcklab/rgbkun/issues"
+  }
+}

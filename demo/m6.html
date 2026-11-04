@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RGBKun M6 · Color & Motion Studio</title>
+  <link rel="stylesheet" href="../dist/styles/rgbkun.css">
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: #eef2fa; background: #0d1019; }
+    * { box-sizing: border-box; } body { margin: 0; } button, select, input { font: inherit; }
+    .top { padding: 20px clamp(22px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff13; }
+    .mark { font-weight: 800; letter-spacing: .22em; font-size: 12px; } .top small { color: #9ba7c0; font-size: 12px; }
+    .hero { position: relative; isolation: isolate; min-height: 340px; display: flex; align-items: center; overflow: hidden; padding: 76px clamp(24px, 9vw, 140px); background: #11172a; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, #3c315034, transparent 50%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; } .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .15em; color: #8fa2cd; }
+    .hero h1 { margin: 12px 0; font-size: clamp(48px, 7vw, 112px); line-height: 1.02; letter-spacing: -.065em; font-weight: 760; }
+    .hero p { color: #adb7cc; max-width: 580px; line-height: 1.7; }
+    .light-surface { position: relative; background: #f4f5f9; color: #242c3b; min-height: 215px; padding: 70px clamp(24px, 9vw, 140px) 60px; }
+    .light-surface h2 { font-size: clamp(24px, 3vw, 42px); letter-spacing: -.05em; margin: 0 0 10px; }
+    .light-surface p { margin: 0; color: #778092; max-width: 620px; line-height: 1.7; }
+    .studio { max-width: 1260px; margin: auto; padding: 66px 28px 90px; }
+    .studio-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .studio-head h2 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.05em; margin: 0 0 8px; }
+    .studio-head p { color: #9ba7ba; margin: 0; line-height: 1.6; }
+    .chip { border: 1px solid #303952; border-radius: 999px; color: #adbacd; padding: 7px 12px; font-size: 11px; white-space: nowrap; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { border-radius: 18px; border: 1px solid #ffffff15; background: #161b28; padding: 26px; min-height: 245px; position: relative; overflow: hidden; }
+    .card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; letter-spacing: .025em; position: relative; z-index: 1; }
+    .card p { font-size: 12px; line-height: 1.6; color: #93a1b6; max-width: 420px; margin: 0; position: relative; z-index: 1; }
+    .card.ambient-card { isolation: isolate; background: #111727; }
+    #ambient { position: absolute; inset: 0; z-index: 0; }
+    .ambient-content { position: relative; z-index: 1; }
+    .ambient-content h3 { font-size: 19px; margin-top: 132px; }
+    .sample { margin-top: 70px; font-size: 40px; font-weight: 760; letter-spacing: -.05em; }
+    .track { height: 2px; width: 100%; margin-top: 27px; position: relative; }
+    .controls { border: 1px solid #ffffff1b; border-radius: 18px; padding: 27px; margin-top: 20px; background: #121724; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 26px; }
+    .field { display: grid; gap: 11px; } .field label { font-size: 12px; color: #a9b3c6; } .value { color: #ecf1f8; float: right; font-variant-numeric: tabular-nums; }
+    .field input[type=range] { width: 100%; accent-color: #a58aff; } .field select { background: #202738; color: #e6e9ef; border: 1px solid #354057; border-radius: 8px; padding: 8px; width: 100%; }
+    .footer { display: flex; align-items: center; justify-content: space-between; color: #7f8da5; margin-top: 28px; font-size: 12px; gap: 20px; }
+    .button { background: #edf1fa; border: 0; border-radius: 9px; padding: 11px 18px; font-size: 12px; color: #12151d; cursor: pointer; }
+    @media (max-width: 760px) { .hero{min-height:320px;padding:72px 24px}.light-surface{padding:70px 24px 48px}.studio{padding:46px 18px 70px}.studio-head{align-items:flex-start}.cards{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.card{min-height:220px}.sample{margin-top:50px;font-size:34px} }
+    @media (max-width: 410px) { .controls{grid-template-columns:1fr} .studio-head{flex-direction:column} }
+  </style>
+</head>
+<body>
+<header class="top"><span class="mark">RGBKUN <span style="color:#b895ff">/ M6</span></span><small>Color &amp; Motion Studio · Vanilla JS / TS</small></header>
+<section class="hero">
+  <div class="hero-content"><div class="eyebrow">ZERO DEPENDENCIES / MODULAR CORE</div><h1 id="hero-text">Light, composed.</h1><p>Color that flows naturally. Text illuminated without duplicated markup. Soft fields of light, right where you need them.</p></div>
+</section>
+<section id="light-section" class="light-surface"><h2>Natural separation.</h2><p>The 1px spectrum emits light into this surface, with an invisible, controlled falloff. No harsh rectangular edges.</p></section>
+<main class="studio">
+  <div class="studio-head"><div><h2>Compose the light.</h2><p>Independent surfaces. Shared color stops. No permanent JavaScript animation loop.</p></div><span class="chip">M6 · Color / Motion / Surfaces</span></div>
+  <div class="cards">
+    <article class="card ambient-card"><div id="ambient" aria-hidden="true"></div><div class="ambient-content"><p>01 / Ambient light pools</p><h3>Soft light, not a flat gradient.</h3></div></article>
+    <article class="card"><h3>02 / Weighted spectrum</h3><p>Custom positions let designers control how long each color occupies an animation cycle.</p><div class="sample" id="sample-text">Color in motion.</div><div class="track" id="weighted-bar"></div></article>
+  </div>
+  <div class="controls">
+    <div class="field"><label for="weight">Second color position <span id="weight-value" class="value">22%</span></label><input id="weight" type="range" min="5" max="60" value="22" step="1"></div>
+    <div class="field"><label for="extent">Underglow extent <span id="extent-value" class="value">92px</span></label><input id="extent" type="range" min="20" max="180" value="92" step="2"></div>
+    <div class="field"><label for="size">Ambient size <span id="size-value" class="value">45%</span></label><input id="size" type="range" min="15" max="80" value="45" step="1"></div>
+    <div class="field"><label for="blur">Ambient blur <span id="blur-value" class="value">20px</span></label><input id="blur" type="range" min="0" max="70" value="20" step="1"></div>
+    <div class="field"><label for="motion">Ambient motion</label><select id="motion"><option value="drift">Drift · calm</option><option value="flow">Flow · continuous</option><option value="wave">Wave · breathing</option><option value="static">Static</option></select></div>
+    <div class="field"><label for="speed">Motion speed <span id="speed-value" class="value">1×</span></label><input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"></div>
+    <div class="field"><label for="opacity">Projection opacity <span id="opacity-value" class="value">32%</span></label><input id="opacity" type="range" min="0" max="0.85" step="0.01" value="0.32"></div>
+    <div class="field"><label for="palette">Palette</label><select id="palette"><option value="custom">Weighted · custom</option><option value="spectrum">Spectrum</option><option value="aurora">Aurora</option><option value="cyber">Cyber</option><option value="ocean">Ocean</option></select></div>
+  </div>
+  <div class="footer"><span id="status">Live · click Pause to stop every effect.</span><button id="pause" class="button" type="button">Pause all</button></div>
+</main>
+<script type="module" src="./m6.js"></script>
+</body>
+</html>

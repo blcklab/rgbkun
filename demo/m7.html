@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RGBKun · M7 Reliability Lab</title>
+  <link rel="stylesheet" href="../dist/styles/rgbkun.css">
+  <style>
+    :root { font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color-scheme:dark; background:#0b0e17; color:#f4f5f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    button { font:inherit; cursor:pointer; padding:11px 14px; border:1px solid #3d4659; border-radius:10px; background:#1c2435; color:white; }
+    button:hover { background:#293248; }
+    button:focus-visible { outline:2px solid #69b8ff; outline-offset:3px; }
+    button:disabled { opacity:.4; cursor:not-allowed; }
+    .page { width:min(1150px,calc(100% - 38px)); margin:0 auto; padding:58px 0 70px; }
+    .eyebrow { color:#9ea9c2; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { font-size:clamp(33px,6vw,60px); line-height:1.06; letter-spacing:-.06em; margin:15px 0; }
+    p { color:#9aa5b9; max-width:670px; line-height:1.65; }
+    .top { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin:26px 0; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .stat { background:#111828; border:1px solid #2a3346; padding:18px; border-radius:14px; }
+    .stat strong { display:block; font-size:27px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:8px; }
+    .stat span { color:#9aa5b9; font-size:11px; }
+    .stage { padding:20px; background:#111827; border:1px solid #293246; border-radius:18px; }
+    .grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+    .tile { position:relative; min-height:82px; background:#1a2337; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#9daac4; overflow:visible; isolation:isolate; }
+    h2 { margin:35px 0 13px; font-weight:550; font-size:19px; letter-spacing:-.025em; }
+    .info { font-size:12px; color:#a1afc7; }
+    .pointer-stage { background:#16203b; position:relative; min-height:105px; border-radius:15px; display:flex; align-items:center; justify-content:center; text-align:center; color:#d4def0; font-size:13px; isolation:isolate; }
+    .divider { position:relative; background:#f7f8fb; color:#737f93; min-height:110px; display:flex; align-items:center; justify-content:center; font-size:12px; }
+    .under { background:#1b233f; height:45px; border-radius:12px 12px 0 0; }
+    #status { font-size:12px; color:#a0d7bd; min-height:20px; }
+    .bottom { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:25px; }
+    .bottom section { min-width:0; }
+    .foot { margin-top:28px; font-size:11px; color:#818ca3; }
+    @media(max-width:750px) { .page { padding-top:36px; } .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .stats{grid-template-columns:repeat(3,minmax(0,1fr));} .stat{padding:12px;} .stat strong{font-size:20px;} .bottom{grid-template-columns:1fr;} }
+    @media(max-width:380px) { .stats{grid-template-columns:1fr;} .grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">BLCK LAB / RGBKun / M7</div>
+    <h1>Reliability lab<span style="color:#7786a2">.</span></h1>
+    <p>Stress-test many independent RGB effects, share pointer handling across a single host, and inspect cleanup in the original dependency-free Vanilla JS/TS engine.</p>
+    <div class="top">
+      <div class="actions">
+        <button id="set-36">36 effects</button>
+        <button id="set-120">120 effects</button>
+        <button id="destroy">Destroy all</button>
+      </div>
+      <span id="status" role="status" aria-live="polite">Ready</span>
+    </div>
+    <div class="stats" aria-label="Live effect counts">
+      <div class="stat"><span>ACTIVE EFFECTS</span><strong id="instances">0</strong></div>
+      <div class="stat"><span>DECORATIVE DOM NODES</span><strong id="nodes">0</strong></div>
+      <div class="stat"><span>HOSTS</span><strong id="hosts">0</strong></div>
+    </div>
+    <div class="stage"><div class="grid" id="grid" aria-label="Lighting stress grid"></div></div>
+    <div class="bottom">
+      <section>
+        <h2>Shared pointer lighting</h2>
+        <div id="pointer-stage" class="pointer-stage">Move a pointer here<br>Eight effects. One host.</div>
+        <p class="info">Shared passive listeners and a single scheduled animation frame per host.</p>
+      </section>
+      <section>
+        <h2>Natural edge underglow</h2>
+        <div class="under"></div><div class="divider" id="receiving">Soft, directional light into a white surface</div>
+        <p class="info">A 1px lightbar with a full transparency fade at its configured extent.</p>
+      </section>
+    </div>
+    <div class="foot">Results depend on device and browser. This lab demonstrates geometry and lifecycle behavior, not a universal FPS rating.</div>
+  </main>
+  <script type="module" src="./m7.js"></script>
+</body>
+</html>

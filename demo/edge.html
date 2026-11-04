@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RGBKun — Natural Edge Underglow</title>
+  <link rel="stylesheet" href="../dist/styles/rgbkun.css">
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { padding: 0; margin: 0; }
+    .hero { height: 280px; background: linear-gradient(112deg, #131e47, #34334e); color: #f0f2fd; display: grid; align-items: center; }
+    .inner { width: min(100% - 48px, 1050px); margin: 0 auto; }
+    .eyebrow { font-size: 12px; font-weight: 650; letter-spacing: .22em; color: #969bbd; }
+    h1 { margin: 16px 0 10px; font-size: clamp(34px,5.3vw,72px); letter-spacing: -.05em; line-height: 1.05; }
+    .hero p { color: #b4b7ca; max-width: 570px; }
+    .light { position: relative; isolation: isolate; background: #f5f7fb; min-height: 460px; }
+    .light .inner { padding-top: 224px; padding-bottom: 48px; position: relative; z-index: 2; }
+    h2 { margin: 0; font-weight: 700; letter-spacing: -.04em; color: #252a3b; font-size: clamp(22px,3vw,34px); }
+    .sub { margin: 12px 0 22px; color: #717a8d; font-size: 14px; }
+    .controls { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; max-width: 820px; border: 1px solid #e0e3eb; background: rgba(255,255,255,.65); border-radius: 14px; padding: 20px; }
+    .control { display: grid; gap: 10px; font-size: 12px; color: #5b657a; }
+    .control header { display: flex; justify-content: space-between; gap: 6px; }
+    .control output { font-weight: 650; color: #242a3c; }
+    input[type=range] { accent-color: #716ce7; width: 100%; margin: 0; }
+    footer { margin-top: 28px; color: #838a9a; font-size: 12px; }
+    @media (max-width: 630px) { .hero { height: 220px; } .light .inner { padding-top: 190px; } .controls { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="inner"><div class="eyebrow">BLCKLAB / RGBKUN</div><h1>Light, naturally.</h1><p>One pixel of flowing RGB. No abrupt boundary at the end of its directional glow.</p></div>
+  </section>
+  <section id="light-surface" class="light">
+    <div class="inner">
+      <h2>Natural separation.</h2>
+      <p class="sub">Adjust the projection's reach and softness. The line stays 1px while light fades into this surface.</p>
+      <div class="controls">
+        <label class="control"><header><span>Glow extent</span><output id="extent-value">120px</output></header><input id="extent" aria-label="Glow extent" type="range" min="0" max="220" step="4" value="120"></label>
+        <label class="control"><header><span>Blur</span><output id="blur-value">16px</output></header><input id="blur" aria-label="Glow blur" type="range" min="0" max="60" step="1" value="16"></label>
+        <label class="control"><header><span>Opacity</span><output id="opacity-value">34%</output></header><input id="opacity" aria-label="Glow opacity" type="range" min="0" max="1" step=".01" value=".34"></label>
+        <label class="control"><header><span>Fade width</span><output id="falloff-value">100%</output></header><input id="falloff" aria-label="Fade width" type="range" min=".1" max="1" step=".05" value="1"></label>
+      </div>
+      <footer>Vanilla JS · TypeScript · Zero runtime dependencies</footer>
+    </div>
+  </section>
+  <script type="module" src="./edge.js"></script>
+</body>
+</html>

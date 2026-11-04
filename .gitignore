@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.log
+.DS_Store
+
+# Local BLCKLAB planning notes and milestone history. Do not commit or publish.
+.internal/

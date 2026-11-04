@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGBKun M8 — Reliability Lab</title>
+<link rel="stylesheet" href="../dist/styles/rgbkun.css">
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#10121b;color:#e8eaf3}*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:60px 24px 80px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#8d93ad}.headline{font-size:clamp(36px,6vw,68px);letter-spacing:-.065em;line-height:1.05;max-width:730px;margin:20px 0}.intro{max-width:610px;color:#a7abc0;line-height:1.7;font-size:15px}.shell{margin-top:38px;border:1px solid #333747;border-radius:20px;overflow:hidden;background:#171b2a}.dark{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px}.dark h2{margin:0 0 8px;font-size:26px;letter-spacing:-.04em}.dark small{color:#aab0c3}.light{min-height:180px;position:relative;isolation:isolate;background:#f6f8fb;color:#242b3d;padding:48px 36px 38px}.light h3{font-size:23px;margin:0 0 10px}.light p{margin:0;font-size:14px;color:#6b7387;max-width:500px;line-height:1.7}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}.tile{position:relative;min-height:158px;border:1px solid #343949;border-radius:16px;padding:24px;isolation:isolate;overflow:hidden}.tile h3{font-size:20px;position:relative;z-index:1;margin:0}.tile p{position:relative;z-index:1;color:#a9aec3;font-size:13px;line-height:1.6;max-width:330px}.controlbar{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 10px}.controlbar button{border:1px solid #454b61;background:#222638;color:#e9edfa;padding:10px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px}.controlbar button:hover{background:#2e3448}.result{margin-top:12px;padding:16px 18px;background:#1c2130;border:1px solid #33384a;border-radius:12px;color:#aeb4ca;font:12px/1.7 ui-monospace,monospace;min-height:58px;white-space:pre-wrap;overflow-wrap:anywhere}.foot{margin-top:18px;color:#7f879e;font-size:12px}@media(max-width:600px){main{padding:36px 16px}.layout{grid-template-columns:1fr}.dark{min-height:155px;padding:25px}.light{padding:42px 25px;min-height:170px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">BLCK LAB / RGBKUN / M8</div>
+<h1 class="headline">Lighting you can trust.</h1>
+<p class="intro">A reliability workspace for the original Vanilla JS/TypeScript RGB engine. Test transactional updates, event-listener recovery and reversible DOM ownership without losing the original lighting.</p>
+<div class="shell">
+ <section class="dark"><h2 id="rainbow-title">A precise line of light.</h2><small>The boundary is sharp. The projected underglow fades naturally.</small></section>
+ <section class="light" id="receiving"><h3>Natural separation.</h3><p>Even a 1px lightbar can illuminate the surface underneath, with no hard glow cutoff.</p></section>
+</div>
+<div class="layout"><section class="tile" id="rgb-card"><h3>Reactive border</h3><p>Pointer tracking shares listeners; aborted updates return to the previous effect.</p></section><section class="tile" id="ambient-card"><h3>Quiet ambient</h3><p>Existing background and text effects remain unchanged through M8.</p></section></div>
+<div class="controlbar"><button id="verify">Run rollback check</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="cycle">Destroy & remount</button></div>
+<div class="result" id="results" role="status" aria-live="polite">Ready. Choose a reliability check above.</div>
+<div class="foot">RGBKun 1.0.0 • No framework dependencies • Reduced-motion preferences respected</div>
+</main><script type="module" src="./m8.js"></script></body>
+</html>

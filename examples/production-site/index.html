@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A complete, accessible Vanilla JS website demonstrating RGBKun's production lighting patterns.">
+  <title>RGBKun · A practical lighting composition</title>
+  <link rel="stylesheet" href="../../dist/styles/rgbkun.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <header class="site-header" id="header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="RGBKun home"><span class="brand-icon" aria-hidden="true">✳</span> rgbkun<span class="muted-dot">.</span></a>
+        <div class="nav-links"><a href="#details">Details</a><a href="#features">Examples</a><a href="#contact">Contact</a></div>
+        <a class="nav-action" href="#features">Explore effects <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="top" class="hero">
+        <div id="hero-lighting" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A dependency-free lighting engine</div>
+          <h1>Light, with <span id="hero-gradient-text">intention.</span></h1>
+          <p class="hero-copy">A practical example of RGBKun: precise RGB accents, ambient color, and thoughtful interaction. Built with vanilla JavaScript, not a UI framework.</p>
+          <div class="hero-actions"><a href="#features" class="primary-action">Discover the details <span aria-hidden="true">↘</span></a><a href="#details" class="quiet-link">How it's composed</a></div>
+          <div class="hero-note"><span class="line-dot" aria-hidden="true"></span> Motion you can pause. Lighting you can shape.</div>
+        </div>
+      </section>
+      <section id="details" class="receiving light-section">
+        <div class="wrap details-inner">
+          <div class="section-marker">01 / EDGE LIGHTING</div>
+          <div class="details-grid">
+            <div><h2>Separation should feel <em>natural.</em></h2></div>
+            <div class="details-description"><p>One pixel of flowing color at the boundary. A projected, softly masked glow fades into the surface beneath it—never a hard rectangular cutoff.</p><span>Directional glow · 120px reach · smooth falloff</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="features" class="features-section light-section">
+        <div class="wrap">
+          <div class="section-marker">02 / INTERACTION</div>
+          <div class="section-heading"><h2>Subtle by default.<br><span>Expressive when needed.</span></h2><p>Hover over these cards to see controlled lighting. They keep real semantic HTML and remain usable without effects.</p></div>
+          <div class="cards">
+            <article class="feature-card" id="card-border"><span class="card-number">01</span><div class="card-foot"><h3>Chromatic border</h3><p>One continuous color field, 1px precise, without altering card content.</p></div></article>
+            <article class="feature-card" id="card-pointer"><span class="card-number">02</span><div class="card-foot"><h3>Follow the pointer</h3><p>Light responds to movement, with no permanent JavaScript animation loop.</p></div></article>
+            <article class="feature-card" id="card-hover"><span class="card-number">03</span><div class="card-foot"><h3>Quiet illumination</h3><p>A measured glow appears while you explore this surface.</p></div></article>
+          </div>
+          <div class="preferences" aria-label="Lighting controls">
+            <div><strong>Make it yours.</strong><p>Control the palette and playback without rebuilding the page.</p></div>
+            <div class="preference-controls"><label for="palette">Palette</label><select id="palette"><option value="spectrum">Spectrum</option><option value="ocean">Ocean</option><option value="cyber">Cyber</option><option value="ember">Ember</option></select><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="site-footer light-section">
+      <div class="wrap footer-inner"><div><span class="section-marker">03 / FINISHING TOUCH</span><h2>A little light<br>goes a long way.</h2></div><div class="footer-right"><p>Built with the original Vanilla JS/TS engine.</p><a href="#top">Back to top ↑</a><span class="copyright">RGBKUN / PRODUCTION EXAMPLE</span></div></div>
+    </footer>
+  </div>
+  <noscript><p class="noscript-message">JavaScript is disabled. The page still works; decorative RGB effects are simply omitted.</p></noscript>
+</body>
+</html>
