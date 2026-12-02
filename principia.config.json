@@ -1,5 +1,5 @@
 {
-  "$schema": "./.principia/schemas/v0.22/principia.schema.json",
+  "$schema": "./.principia/schemas/v0.23/principia.schema.json",
   "title": "RGBKun",
   "description": "RGB lighting effects for the web.",
   "appearance": {
@@ -11,5 +11,42 @@
   "entry": "README.md",
   "content": {
     "root": "docs"
+  },
+  "landing": {
+    "enabled": true,
+    "default": true,
+    "layout": "minimal",
+    "hero": {
+      "title": "Bring your interface to life.",
+      "description": "A lightweight, framework-agnostic RGB lighting engine for the web.",
+      "install": "npm install @blcklab/rgbkun"
+    },
+    "actions": [
+      {
+        "label": "Documentation",
+        "target": "docs"
+      },
+      {
+        "label": "Try Playground",
+        "target": "playground"
+      }
+    ],
+    "features": [
+      {
+        "icon": "package",
+        "title": "Lightweight",
+        "description": "A focused engine for animated RGB effects."
+      },
+      {
+        "icon": "layers-3",
+        "title": "Modular",
+        "description": "Six native effect types with configurable palettes and motion."
+      },
+      {
+        "icon": "code-xml",
+        "title": "Framework agnostic",
+        "description": "Use directly in JavaScript and TypeScript or alongside a frontend framework."
+      }
+    ]
   }
 }
