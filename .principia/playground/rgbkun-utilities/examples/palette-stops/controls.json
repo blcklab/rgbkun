@@ -1,0 +1,82 @@
+[
+  {
+    "id": "palette",
+    "label": "Palette",
+    "type": "select",
+    "default": "aurora",
+    "options": [
+      {
+        "label": "Spectrum",
+        "value": "spectrum"
+      },
+      {
+        "label": "Neon",
+        "value": "neon"
+      },
+      {
+        "label": "Aurora",
+        "value": "aurora"
+      },
+      {
+        "label": "Sunset",
+        "value": "sunset"
+      },
+      {
+        "label": "Pastel",
+        "value": "pastel"
+      },
+      {
+        "label": "Cyber",
+        "value": "cyber"
+      },
+      {
+        "label": "Ocean",
+        "value": "ocean"
+      },
+      {
+        "label": "Ember",
+        "value": "ember"
+      },
+      {
+        "label": "Ice",
+        "value": "ice"
+      }
+    ]
+  },
+  {
+    "id": "axis",
+    "label": "Axis",
+    "type": "select",
+    "default": "x",
+    "options": [
+      {
+        "label": "X",
+        "value": "x"
+      },
+      {
+        "label": "Y",
+        "value": "y"
+      }
+    ]
+  },
+  {
+    "id": "interpolation",
+    "label": "Interpolation",
+    "type": "select",
+    "default": "oklab",
+    "options": [
+      {
+        "label": "Srgb",
+        "value": "srgb"
+      },
+      {
+        "label": "Oklab",
+        "value": "oklab"
+      },
+      {
+        "label": "Oklch",
+        "value": "oklch"
+      }
+    ]
+  }
+]

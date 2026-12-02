@@ -1,0 +1,146 @@
+[
+  {
+    "id": "palette",
+    "label": "Palette",
+    "type": "select",
+    "default": "ice",
+    "options": [
+      {
+        "label": "Spectrum",
+        "value": "spectrum"
+      },
+      {
+        "label": "Neon",
+        "value": "neon"
+      },
+      {
+        "label": "Aurora",
+        "value": "aurora"
+      },
+      {
+        "label": "Sunset",
+        "value": "sunset"
+      },
+      {
+        "label": "Pastel",
+        "value": "pastel"
+      },
+      {
+        "label": "Cyber",
+        "value": "cyber"
+      },
+      {
+        "label": "Ocean",
+        "value": "ocean"
+      },
+      {
+        "label": "Ember",
+        "value": "ember"
+      },
+      {
+        "label": "Ice",
+        "value": "ice"
+      }
+    ]
+  },
+  {
+    "id": "motion",
+    "label": "Motion",
+    "type": "select",
+    "default": "flow",
+    "options": [
+      {
+        "label": "Flow",
+        "value": "flow"
+      },
+      {
+        "label": "Wave",
+        "value": "wave"
+      },
+      {
+        "label": "Drift",
+        "value": "drift"
+      },
+      {
+        "label": "Pulse",
+        "value": "pulse"
+      },
+      {
+        "label": "Breathe",
+        "value": "breathe"
+      },
+      {
+        "label": "Static",
+        "value": "static"
+      }
+    ]
+  },
+  {
+    "id": "direction",
+    "label": "Travel direction",
+    "type": "select",
+    "default": "right",
+    "options": [
+      {
+        "label": "Left",
+        "value": "left"
+      },
+      {
+        "label": "Right",
+        "value": "right"
+      },
+      {
+        "label": "Up",
+        "value": "up"
+      },
+      {
+        "label": "Down",
+        "value": "down"
+      }
+    ]
+  },
+  {
+    "id": "duration",
+    "label": "Cycle (ms)",
+    "type": "number",
+    "default": 4000,
+    "min": 1000,
+    "max": 16000,
+    "step": 500
+  },
+  {
+    "id": "thickness",
+    "label": "Thickness (px)",
+    "type": "number",
+    "default": 2,
+    "min": 0.5,
+    "max": 12,
+    "step": 0.5
+  },
+  {
+    "id": "interpolation",
+    "label": "Interpolation",
+    "type": "select",
+    "default": "oklab",
+    "options": [
+      {
+        "label": "Srgb",
+        "value": "srgb"
+      },
+      {
+        "label": "Oklab",
+        "value": "oklab"
+      },
+      {
+        "label": "Oklch",
+        "value": "oklch"
+      }
+    ]
+  },
+  {
+    "id": "halo",
+    "label": "Outer halo (CSS)",
+    "type": "checkbox",
+    "default": true
+  }
+]

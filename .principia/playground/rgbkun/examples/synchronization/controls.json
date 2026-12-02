@@ -1,0 +1,64 @@
+[
+  {
+    "id": "palette",
+    "label": "Palette",
+    "type": "select",
+    "default": "aurora",
+    "options": [
+      {
+        "label": "Spectrum",
+        "value": "spectrum"
+      },
+      {
+        "label": "Neon",
+        "value": "neon"
+      },
+      {
+        "label": "Aurora",
+        "value": "aurora"
+      },
+      {
+        "label": "Sunset",
+        "value": "sunset"
+      },
+      {
+        "label": "Pastel",
+        "value": "pastel"
+      },
+      {
+        "label": "Cyber",
+        "value": "cyber"
+      },
+      {
+        "label": "Ocean",
+        "value": "ocean"
+      },
+      {
+        "label": "Ember",
+        "value": "ember"
+      },
+      {
+        "label": "Ice",
+        "value": "ice"
+      }
+    ]
+  },
+  {
+    "id": "duration",
+    "label": "Cycle (ms)",
+    "type": "number",
+    "default": 4000,
+    "min": 1000,
+    "max": 16000,
+    "step": 500
+  },
+  {
+    "id": "offset",
+    "label": "Third phase",
+    "type": "number",
+    "default": 0.5,
+    "min": 0,
+    "max": 0.95,
+    "step": 0.05
+  }
+]

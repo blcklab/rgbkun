@@ -1,0 +1,15 @@
+{
+  "$schema": "./.principia/schemas/v0.22/principia.schema.json",
+  "title": "RGBKun",
+  "description": "RGB lighting effects for the web.",
+  "appearance": {
+    "theme": "principia"
+  },
+  "playground": {
+    "manifest": ".principia/playground.json"
+  },
+  "entry": "README.md",
+  "content": {
+    "root": "docs"
+  }
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "palette",
+    "label": "Palette",
+    "type": "select",
+    "default": "aurora",
+    "options": [
+      {
+        "label": "Spectrum",
+        "value": "spectrum"
+      },
+      {
+        "label": "Neon",
+        "value": "neon"
+      },
+      {
+        "label": "Aurora",
+        "value": "aurora"
+      },
+      {
+        "label": "Sunset",
+        "value": "sunset"
+      },
+      {
+        "label": "Pastel",
+        "value": "pastel"
+      },
+      {
+        "label": "Cyber",
+        "value": "cyber"
+      },
+      {
+        "label": "Ocean",
+        "value": "ocean"
+      },
+      {
+        "label": "Ember",
+        "value": "ember"
+      },
+      {
+        "label": "Ice",
+        "value": "ice"
+      }
+    ]
+  },
+  {
+    "id": "speed",
+    "label": "Playback speed",
+    "type": "number",
+    "default": 1,
+    "min": 0.25,
+    "max": 3,
+    "step": 0.25
+  },
+  {
+    "id": "auto-pause",
+    "label": "Auto pause when hidden",
+    "type": "checkbox",
+    "default": true
+  }
+]

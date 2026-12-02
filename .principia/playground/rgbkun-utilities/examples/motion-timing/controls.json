@@ -1,0 +1,44 @@
+[
+  {
+    "id": "direction",
+    "label": "Travel direction",
+    "type": "select",
+    "default": "right",
+    "options": [
+      {
+        "label": "Left",
+        "value": "left"
+      },
+      {
+        "label": "Right",
+        "value": "right"
+      },
+      {
+        "label": "Up",
+        "value": "up"
+      },
+      {
+        "label": "Down",
+        "value": "down"
+      }
+    ]
+  },
+  {
+    "id": "duration",
+    "label": "Cycle (ms)",
+    "type": "number",
+    "default": 4000,
+    "min": 1000,
+    "max": 16000,
+    "step": 500
+  },
+  {
+    "id": "speed",
+    "label": "Playback speed",
+    "type": "number",
+    "default": 1,
+    "min": 0.25,
+    "max": 3,
+    "step": 0.25
+  }
+]

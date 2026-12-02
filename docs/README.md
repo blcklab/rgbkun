@@ -5,6 +5,7 @@ RGBKun is a small RGB lighting library for JavaScript and TypeScript. You can us
 If you're new, start with [Getting started](getting-started.md). You only need an HTML element, the RGBKun stylesheet, and one effect function.
 
 - [Getting started](getting-started.md) — install and mount your first effect
+- [Interactive Playground](playground.md) — edit and run RGBKun effects in Principia
 - [Examples](recipes.md) — practical lighting recipes you can copy
 - [API reference](api.md) — options, types, and lifecycle methods
 - [Production tips](production.md) — clean mounting, accessibility, and performance

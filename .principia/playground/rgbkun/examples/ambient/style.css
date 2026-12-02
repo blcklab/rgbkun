@@ -1,0 +1,188 @@
+/* RGBKun 1.0.0 — MIT, BLCKLAB. Snapshot of src/styles/rgbkun.css for the isolated preview. */
+/* RGBKun — scoped decorative layers; no global resets. */
+.rgbkun,
+.rgbkun * {
+  box-sizing: border-box;
+}
+.rgbkun {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  border-radius: inherit;
+  overflow: visible;
+}
+.rgbkun--line {
+  border-radius: 999px;
+}
+.rgbkun__track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.rgbkun__track--projection {
+  overflow: hidden;
+  border-radius: 0;
+  /* The mask reaches fully transparent at the far edge, before clipping. */
+  -webkit-mask-image: var(--rgbkun-projection-mask, none);
+  mask-image: var(--rgbkun-projection-mask, none);
+}
+/* Hover and pointer are opt-in; normal effects have no active interaction layer. */
+.rgbkun__track--interaction {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  filter: brightness(1.55) saturate(1.35);
+}
+.rgbkun[data-interaction-active="true"] .rgbkun__track--interaction {
+  opacity: var(--rgbkun-interaction-opacity, .75);
+}
+.rgbkun__spot-mask {
+  position: absolute;
+  display: block;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.rgbkun[data-interaction="pointer"] .rgbkun__spot-mask {
+  -webkit-mask-image: radial-gradient(circle var(--rgbkun-interaction-radius, 140px) at var(--rgbkun-pointer-x, 50%) var(--rgbkun-pointer-y, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rgbkun-interaction-radius, 140px) at var(--rgbkun-pointer-x, 50%) var(--rgbkun-pointer-y, 50%), #000 0%, transparent 100%);
+}
+.rgbkun__track--solid {
+  opacity: var(--rgbkun-intensity, 1);
+}
+.rgbkun__track--glow {
+  filter: blur(var(--rgbkun-blur, 10px));
+  opacity: var(--rgbkun-glow-opacity, .45);
+}
+.rgbkun--border .rgbkun__track:not(.rgbkun__track--projection) {
+  padding: var(--rgbkun-thickness, 2px);
+  /* Subtract the content box, leaving a precise border-width ring. */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.rgbkun__color {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 200%;
+  background-repeat: no-repeat;
+  animation-duration: 8000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.rgbkun[data-axis="y"] .rgbkun__color {
+  height: 200%;
+  width: 100%;
+}
+.rgbkun[data-motion="flow"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-flow-x;
+  will-change: transform;
+}
+.rgbkun[data-motion="flow"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-flow-y;
+  will-change: transform;
+}
+.rgbkun[data-motion="wave"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-flow-x, rgbkun-wave;
+  will-change: transform, opacity;
+}
+.rgbkun[data-motion="wave"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-flow-y, rgbkun-wave;
+  will-change: transform, opacity;
+}
+/* Drift moves a large ambient field gently in both directions and returns to origin. */
+.rgbkun[data-motion="drift"][data-axis="x"] .rgbkun__color {
+  animation-name: rgbkun-drift-x;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+.rgbkun[data-motion="drift"][data-axis="y"] .rgbkun__color {
+  animation-name: rgbkun-drift-y;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+.rgbkun[data-motion="pulse"] .rgbkun__color {
+  animation-name: rgbkun-pulse;
+  animation-timing-function: ease-in-out;
+}
+.rgbkun[data-motion="breathe"] .rgbkun__color {
+  animation-name: rgbkun-breathe;
+  animation-timing-function: ease-in-out;
+}
+.rgbkun[data-motion="static"] .rgbkun__color {
+  animation: none;
+}
+.rgbkun[data-paused="true"] .rgbkun__color {
+  animation-play-state: paused;
+  will-change: auto;
+}
+@keyframes rgbkun-flow-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes rgbkun-flow-y {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes rgbkun-wave {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+@keyframes rgbkun-drift-x {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-7%, 2%, 0); }
+}
+@keyframes rgbkun-drift-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(2%, -7%, 0); }
+}
+/* Text rendering uses native background-clip, rather than copying user content. */
+@keyframes rgbkun-text-flow-x { from { background-position: 0% 0%; } to { background-position: 100% 0%; } }
+@keyframes rgbkun-text-flow-y { from { background-position: 0% 0%; } to { background-position: 0% 100%; } }
+@keyframes rgbkun-text-drift-x { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 14% 0%; } }
+@keyframes rgbkun-text-drift-y { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 0% 14%; } }
+@keyframes rgbkun-text-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes rgbkun-text-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes rgbkun-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+@keyframes rgbkun-breathe {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rgbkun__track--interaction { transition: none !important; }
+  [data-rgbkun-text="true"] { animation: none !important; }
+  .rgbkun__color {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+
+/* Preview layout — independent of RGBKun. */
+body { margin:0; background:#0b0d13; color:#eef2fb; font:14px/1.55 system-ui,sans-serif; }
+.stage { padding:clamp(16px,4vw,36px); max-width:960px; margin:auto; }
+.eyebrow { margin:0 0 6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#9da9c0; }
+h1 { font-size:clamp(24px,5vw,36px); line-height:1.15; margin:0 0 8px; letter-spacing:-.04em; }
+.intro { color:#acb6c9; margin:0 0 24px; max-width:52ch; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:18px; }
+.card { position:relative; isolation:isolate; min-width:0; border:1px solid #283043; border-radius:16px; padding:24px; background:#121722; min-height:118px; display:grid; align-content:center; gap:6px; }
+.card h2 { margin:0; font-size:18px; } .card p { margin:0; color:#b6c1d3; font-size:13px; }
+.hero { min-height:200px; text-align:center; overflow:hidden; }
+.hero h2 { font-size:clamp(24px,5vw,42px); letter-spacing:-.045em; }
+.line { position:relative; min-height:12px; margin:20px 0; }
+.buttons { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+button { border:1px solid #45536e; border-radius:8px; padding:8px 12px; font:inherit; color:inherit; background:#182235; cursor:pointer; }
+button:hover { background:#253550; } button:focus-visible { outline:2px solid #a5caff; outline-offset:3px; }
+.status { color:#b6c1d3; font-size:13px; overflow-wrap:anywhere; }
+.text-display { font-size:clamp(32px,8vw,64px)!important; font-weight:750; line-height:1.1; }

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "position",
+    "label": "Second stop (%)",
+    "type": "number",
+    "default": 15,
+    "min": 5,
+    "max": 75,
+    "step": 5
+  },
+  {
+    "id": "interpolation",
+    "label": "Interpolation",
+    "type": "select",
+    "default": "oklab",
+    "options": [
+      {
+        "label": "Srgb",
+        "value": "srgb"
+      },
+      {
+        "label": "Oklab",
+        "value": "oklab"
+      },
+      {
+        "label": "Oklch",
+        "value": "oklch"
+      }
+    ]
+  }
+]

@@ -6,6 +6,8 @@ RGBKun adds flowing lightbars, animated borders, soft glow, ambient gradients, a
 
 > **Version 1.0.0** — the first stable RGBKun API. Publishing is a separate step; source files alone don't confirm npm registry availability.
 
+Explore the [interactive Playground guide](docs/playground.md) to run RGBKun examples in Principia.
+
 ## Quick start
 
 ```bash

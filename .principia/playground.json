@@ -1,0 +1,188 @@
+{
+  "$schema": "./schemas/v0.22/playground.schema.json",
+  "title": "RGBKun Playground",
+  "description": "Explore RGBKun lighting effects and pure color and motion utilities.",
+  "defaultPlugin": "rgbkun",
+  "plugins": [
+    {
+      "id": "rgbkun",
+      "label": "RGBKun",
+      "description": "RGB lighting effects for the web.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/rgbkun",
+        "version": "1.0.0",
+        "path": "dist/index.js"
+      },
+      "examplesRoot": ".principia/playground/rgbkun/examples",
+      "defaultExample": "overview",
+      "examples": [
+        {
+          "id": "overview",
+          "label": "Lighting gallery",
+          "group": "Getting started",
+          "description": "Six native surfaces, one shared palette. Change the controls to explore the look.",
+          "order": 10,
+          "viewport": {
+            "preset": "desktop",
+            "height": 480
+          }
+        },
+        {
+          "id": "lightbar",
+          "label": "Lightbar",
+          "group": "Effects",
+          "description": "Control the edge, length, thickness, direction and projected glow.",
+          "order": 20,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "border",
+          "label": "Animated border",
+          "group": "Effects",
+          "description": "A precise gradient outline with adjustable width and animation.",
+          "order": 30,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "glow",
+          "label": "Soft glow",
+          "group": "Effects",
+          "description": "Diffuse colored light with adjustable blur and opacity.",
+          "order": 40,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "background",
+          "label": "Gradient background",
+          "group": "Effects",
+          "description": "Add a moving decorative layer behind existing content.",
+          "order": 50,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "ambient",
+          "label": "Ambient lighting",
+          "group": "Effects",
+          "description": "Layer soft radial pools of light without adding another runtime.",
+          "order": 60,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "text",
+          "label": "Gradient text",
+          "group": "Effects",
+          "description": "Color the original text without duplicating its nodes.",
+          "order": 70,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "directional-glow",
+          "label": "Directional underglow",
+          "group": "Advanced",
+          "description": "Project the glow into or away from the receiving surface.",
+          "order": 80,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "interaction",
+          "label": "Pointer and hover",
+          "group": "Advanced",
+          "description": "Move your pointer over either panel. The second lights up as a whole on hover.",
+          "order": 90,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "synchronization",
+          "label": "Synchronized motion",
+          "group": "Advanced",
+          "description": "Share one timing group across three effects. Change the third phase offset.",
+          "order": 100,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "weighted-palettes",
+          "label": "Weighted palettes",
+          "group": "Advanced",
+          "description": "Compare evenly spaced colors with custom stop positions.",
+          "order": 110,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        },
+        {
+          "id": "lifecycle",
+          "label": "Controller lifecycle",
+          "group": "Advanced",
+          "description": "Update, pause, play, destroy and remount the same effect using native buttons.",
+          "order": 120,
+          "viewport": {
+            "preset": "desktop",
+            "height": 420
+          }
+        }
+      ]
+    },
+    {
+      "id": "rgbkun-utilities",
+      "label": "Color & motion utilities",
+      "description": "Pure browser ESM utilities in the Module Playground.",
+      "adapter": "module",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/rgbkun",
+        "version": "1.0.0",
+        "path": "dist/index.js"
+      },
+      "examplesRoot": ".principia/playground/rgbkun-utilities/examples",
+      "defaultExample": "palette-stops",
+      "examples": [
+        {
+          "id": "palette-stops",
+          "label": "Palette and gradient",
+          "description": "Inspect the actual resolved stops and seamless CSS gradient.",
+          "group": "Utilities",
+          "order": 10,
+          "mode": "hybrid"
+        },
+        {
+          "id": "motion-timing",
+          "label": "Motion timing",
+          "description": "Compute animation duration, axis and direction without a DOM.",
+          "group": "Utilities",
+          "order": 20,
+          "mode": "hybrid"
+        }
+      ]
+    }
+  ]
+}
