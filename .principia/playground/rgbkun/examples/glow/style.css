@@ -186,4 +186,4 @@ button { border:1px solid #45536e; border-radius:8px; padding:8px 12px; font:inh
 button:hover { background:#253550; } button:focus-visible { outline:2px solid #a5caff; outline-offset:3px; }
 .status { color:#b6c1d3; font-size:13px; overflow-wrap:anywhere; }
 .text-display { font-size:clamp(32px,8vw,64px)!important; font-weight:750; line-height:1.1; }
-#target { margin:30px; min-height:170px; }
+#rgbkun-target { margin:30px; min-height:170px; }

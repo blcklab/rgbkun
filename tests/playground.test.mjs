@@ -40,6 +40,15 @@ test('Principia examples use the matching package version, local schemas and com
       if (plugin.adapter === 'dom') {
         const html = readFileSync(join(folder, 'index.html'), 'utf8')
         assert.match(html, /<main/)
+        const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
+        assert.ok(ids.length > 0)
+        assert.equal(new Set(ids).size, ids.length)
+        for (const id of ids) assert.match(id, /^rgbkun-[a-z][a-z0-9-]*$/, 'Use namespaced IDs to avoid DOMPurify clobbering protection')
+        const runnerSource = readFileSync(join(folder, 'main.js'), 'utf8')
+        for (const match of runnerSource.matchAll(/['"](#rgbkun-[a-z0-9-]+)['"]/g)) {
+          assert.ok(ids.includes(match[1].slice(1)), 'Missing HTML target: ' + match[1])
+        }
+        assert.doesNotMatch(runnerSource, /['"]#target['"]/, 'Generic target ID is stripped by DOMPurify')
         assert.ok(readFileSync(join(folder, 'style.css'), 'utf8').includes(sourceCss), 'Update the preview stylesheet snapshot for ' + ex.id)
       } else {
         const inputs = Object.fromEntries(controls.map(c => [c.id, c.default]))

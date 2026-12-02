@@ -15,4 +15,6 @@ The examples use the published RGBKun 1.0.0 browser entry (`dist/index.js`). Eac
 
 For use in your own app, import `@blcklab/rgbkun/styles.css` once. See [Getting started](getting-started.md) and the [API reference](api.md).
 
+DOM examples use `rgbkun-` prefixed element IDs so their selectors survive the sandbox’s DOM-clobbering protection. The utilities return structured data (JSON), not a visual effect.
+
 The existing local demo remains available with `npm run demo`.

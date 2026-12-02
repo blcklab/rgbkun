@@ -1,5 +1,5 @@
 export function run({ module, inputs }) {
-  const text = module.createText({ target: '#target', palette: inputs.palette,
+  const text = module.createText({ target: '#rgbkun-target', palette: inputs.palette,
     motion: inputs.motion, direction: inputs.direction, duration: inputs.duration,
     interpolation: inputs.interpolation });
   return () => text.destroy();
