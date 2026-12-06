@@ -1,20 +1,20 @@
-# Interactive Playground
+# Playground
 
-Open `blcklab/rgbkun` in Principia and choose **Playground**. Select RGBKun for visual effects or Color & motion utilities for data-only examples.
+## Try it in Principia
 
-## Explore
+Open `blcklab/rgbkun` in Principia and choose **Playground**. Pick **RGBKun** to try the lighting effects or **Color & motion utilities** to inspect palette stops, gradients, and timing. Change the controls or edit the code and run the example again.
 
-- **Getting started:** a gallery of all six native effects.
-- **Effects:** lightbar, border, glow, background, ambient and text.
-- **Advanced:** directional underglow, pointer and hover, synchronized motion, weighted palettes and controller lifecycle.
-- **Utilities:** palette stops and CSS gradients, motion timing.
+## Run the demos locally
 
-Change the controls, edit the HTML, CSS or JavaScript, and run the example again. The lifecycle demo also has buttons for updating, pausing, resuming, destroying and remounting the effect.
+From the source checkout, run these commands with Node.js 20 or newer.
 
-The examples use the published RGBKun 1.0.0 browser entry (`dist/index.js`). Each DOM example contains a copy of the matching RGBKun stylesheet because Principia's sandbox does not load remote stylesheets. The optional exterior border halo is ordinary CSS, not a separate RGBKun effect.
+```sh
+npm ci
+npm run demo
+```
 
-For use in your own app, import `@blcklab/rgbkun/styles.css` once. See [Getting started](getting-started.md) and the [API reference](api.md).
+- [Playground](http://localhost:8000/demo/)
+- [Directional underglow](http://localhost:8000/demo/edge.html)
+- [Complete plain JavaScript site](http://localhost:8000/examples/production-site/)
 
-DOM examples use `rgbkun-` prefixed element IDs so their selectors survive the sandbox’s DOM-clobbering protection. The utilities return structured data (JSON), not a visual effect.
-
-The existing local demo remains available with `npm run demo`.
+Use `npm run demo -- --port 9000` if port 8000 is busy. Press `Ctrl+C` to stop the server.

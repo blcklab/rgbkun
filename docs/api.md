@@ -1,176 +1,93 @@
 # API reference
 
-RGBKun attaches decorative RGB effects to existing HTML elements. Each effect returns a controller you can update, pause, resume, or destroy. The library works in JavaScript and has TypeScript declarations built in.
-
-```js
-import { createLightbar, createBorder } from '@blcklab/rgbkun'
-import '@blcklab/rgbkun/styles.css'
-
-const line = createLightbar({ target: '#divider', thickness: 1 })
-const card = createBorder({ target: '#card', palette: 'neon' })
-```
+Each effect takes an options object and returns a controller. Set `target` to an existing HTML element or a CSS selector, and load `@blcklab/rgbkun/styles.css` once.
 
 ## Choose an effect
 
 | Function | Use it for |
 | --- | --- |
-| `createLightbar(options)` | An RGB line attached to an edge or filling its host |
-| `createBorder(options)` | A moving RGB outline |
-| `createGlow(options)` | Blurred RGB light |
-| `createBackground(options)` | A colored background layer |
-| `createAmbient(options)` | Soft, layered radial lighting |
-| `createText(options)` | A gradient clipped to an existing text element |
-| `createRGB(options)` | Any effect, selected with `surface` |
+| `createLightbar(options)` | A thin line along an edge or across its host |
+| `createBorder(options)` | An animated outline |
+| `createGlow(options)` | A soft halo |
+| `createBackground(options)` | An animated gradient background |
+| `createAmbient(options)` | Soft pools of color behind content |
+| `createText(options)` | A gradient on existing text |
+| `createRGB(options)` | An effect chosen through `surface` |
 
-For `createRGB`, choose `surface: 'line' | 'border' | 'glow' | 'background' | 'ambient' | 'text'`. All other factories choose the surface for you.
+`createRGB()` accepts `surface: 'line'`, `'border'`, `'glow'`, `'background'`, `'ambient'`, or `'text'`. It defaults to `'line'`.
 
 ## Common options
 
-| Option | What to supply | Default |
+| Option | Values | Default |
 | --- | --- | --- |
 | `target` | CSS selector or `HTMLElement` | Required |
-| `palette` | Preset name, color array, or weighted stops | `'spectrum'` |
-| `motion` | `'flow'`, `'wave'`, `'drift'`, `'pulse'`, `'breathe'`, `'static'` | Usually `'flow'`; varies by surface |
-| `direction` | `'left'`, `'right'`, `'up'`, `'down'` | Usually `'right'` |
-| `duration` | Animation cycle in milliseconds | `8000` for most effects |
-| `speed` | Playback multiplier, e.g. `0.5`, `1`, `2` | `1` |
+| `palette` | Preset name, array of CSS colors, or array of weighted color stops | `'spectrum'` |
+| `motion` | `'flow'`, `'wave'`, `'drift'`, `'pulse'`, `'breathe'`, `'static'` | `'breathe'` for glow/background, `'drift'` for ambient, `'flow'` for the rest |
+| `direction` | `'left'`, `'right'`, `'up'`, `'down'` | `'down'` for a line on the left/right edge, `'right'` otherwise |
+| `duration` | Cycle length in milliseconds | `6000` for glow/background/ambient, `8000` for the rest |
+| `speed` | Playback multiplier. Use `2` for twice the speed. | `1` |
 | `thickness` | Line or border thickness in CSS pixels, 0.5–100 | `2` |
-| `length` | CSS length such as `'60%'` or `'120px'` | `'100%'` |
-| `placement` | `'top'`, `'bottom'`, `'left'`, `'right'`, `'fill'` | `'top'` |
-| `align` | `'start'`, `'center'`, `'end'` | `'start'` |
-| `radius` | Corner radius in CSS pixels | Host radius or pill-shaped line |
-| `intensity` | Overall light opacity, 0–1 | Usually `1`; background/ambient `0.35` |
-| `interpolation` | `'srgb'`, `'oklab'`, `'oklch'` | `'srgb'` |
-| `glow` | `true`, `false`, or glow options | `false` on most effects |
-| `ambient` | Ambient options | Default size and blur |
-| `interaction` | `false`, pointer or hover options | `false` |
-| `sync` | `false`, group ID, or group options | `false` |
-| `autoPause` | Pause hidden or off-screen animations | `true` |
-| `zIndex` | Decorative layer stacking order | Surface-dependent |
+| `length` | Lightbar length, such as `'60%'` or `'120px'` | `'100%'` |
+| `placement` | Lightbar edge, `'top'`, `'bottom'`, `'left'`, `'right'`, or `'fill'` | `'top'` |
+| `align` | Short lightbar alignment, `'start'`, `'center'`, or `'end'` | `'start'` |
+| `radius` | Corner radius in CSS pixels | Host radius or a rounded line |
+| `intensity` | Effect opacity, 0–1 | `0.35` for background/ambient, `1` for the rest |
+| `interpolation` | `'srgb'`, `'oklab'`, or `'oklch'` | `'srgb'` |
+| `glow` | `true`, `false`, or [glow options](#glow-and-natural-edge-lighting) | On for `createGlow()`, off for other effects |
+| `ambient` | [Ambient size and blur](#ambient-gradients-and-text) | `{ size: 45, blur: 20 }` |
+| `interaction` | `false` or [pointer and hover options](#hover-and-pointer-lighting) | `false` |
+| `sync` | `false`, group ID, or [group options](#synchronize-effects) | `false` |
+| `autoPause` | Pause when offscreen or in a hidden tab | `true` |
+| `zIndex` | Effect layer stacking order | `-1` for glow/background/ambient, `1` for the rest |
 
-A preset can be `spectrum`, `neon`, `aurora`, `sunset`, `pastel`, `cyber`, `ocean`, `ember`, or `ice`.
+Presets include `spectrum`, `neon`, `aurora`, `sunset`, `pastel`, `cyber`, `ocean`, `ember`, and `ice`.
 
-For custom colors, use a simple array:
-
-```js
-palette: ['#ff4066', '#34e6cb', '#8f63ff']
-```
-
-Or choose exact positions for the colors in a repeating cycle:
-
-```js
-palette: [
-  { color: '#ff4066', position: 0 },
-  { color: '#34e6cb', position: 25 },
-  { color: '#8f63ff', position: 75 }
-]
-```
-
-Weighted positions are percentages: start with 0, increase strictly, and keep each position below 100. RGBKun blends back to the first color at the end of each cycle for a seamless repeat. `createAmbient()` accepts up to 10 palette colors to keep paint work bounded.
+Use `palette: ['#ff4066', '#34e6cb', '#8f63ff']` for evenly spaced colors. For custom spacing, pass stops such as `{ color: '#ff4066', position: 0 }`. Start at 0 and use increasing percentages below 100. RGBKun blends back to the first color at 100%.
 
 ## Lightbar placement and sizing
 
-```js
-createLightbar({
-  target: '#section',
-  placement: 'bottom',
-  length: '65%',
-  align: 'center',
-  thickness: 1,
-  radius: 0
-})
-```
-
-`placement` determines which side owns the line. `direction` determines where its colors travel; it does not change which side receives glow. A `fill` lightbar uses its host's existing dimensions and is useful for a standalone divider.
+`placement` picks the edge and `direction` controls how the colors move along the bar. With `placement: 'fill'`, the lightbar takes the size of its host. See the [lightbar examples](recipes.md).
 
 ## Glow and natural edge lighting
 
-Use `glow: true` for a normal halo. Pass an object for more control:
+Set `glow: true` for a halo, or pass an object to control the shape and reach. RGBKun fades directional glow to transparency at its far edge.
 
-```js
-createLightbar({
-  target: '#light-section',
-  placement: 'top',
-  thickness: 1,
-  glow: {
-    direction: 'inside',
-    extent: 100,
-    blur: 16,
-    opacity: 0.3,
-    falloff: 1,
-    blendMode: 'normal'
-  }
-})
-```
+| Option | Values | Default |
+| --- | --- | --- |
+| `direction` | `'both'` for a halo, `'inside'` or `'outside'` relative to the edge, or `'up'`, `'down'`, `'left'`, `'right'` | `'both'` |
+| `extent` | How far a directional glow reaches, 0–2048 CSS pixels | `48` |
+| `blur` | Softness, 0–100 CSS pixels | `10`, or `20` for a glow effect with default options |
+| `opacity` | Glow strength, 0–1 | `0.45` |
+| `falloff` | Fraction of the reach used to fade out, 0.1–1 | `1` |
+| `blendMode` | `'normal'`, `'screen'`, `'multiply'`, or `'soft-light'` | `'normal'` |
 
-| Glow option | Meaning |
-| --- | --- |
-| `direction` | `'both'` halo, `'inside'`/`'outside'` relative to edge, or physical `'up'`, `'down'`, `'left'`, `'right'` |
-| `extent` | How far the projected glow reaches, 0–2048 CSS px (default 48) |
-| `blur` | Softness, 0–100 CSS px (default 10) |
-| `opacity` | Glow strength, 0–1 (default 0.45) |
-| `falloff` | Fraction of the reach used to fade out, 0.1–1 (default 1) |
-| `blendMode` | `'normal'`, `'screen'`, `'multiply'`, or `'soft-light'` |
-
-The glow fades to transparency at its far edge. For a top lightbar, `inside` means down; for a bottom lightbar it means up. The glow is still a CSS effect on the host, not real illumination of a separate element. `glow.spread` remains a supported older alias for `extent`; use `extent` for new code. If both are supplied together, `extent` wins.
+For a top lightbar, `inside` means down. For a bottom lightbar, it means up. The legacy `glow.spread` option still works. Use `extent` in new code. If both are supplied together, `extent` takes priority. See the [underglow example](recipes.md#a-soft-rgb-underglow-below-a-dark-hero).
 
 ## Ambient gradients and text
 
-```js
-createAmbient({
-  target: '#hero-light',
-  palette: 'aurora',
-  motion: 'drift',
-  ambient: { size: 45, blur: 20 },
-  intensity: 0.35
-})
+`ambient.size` sets the radius of each light pool (15–80% of the animation track). `ambient.blur` sets the softness (0–100 CSS pixels). Ambient effects accept up to 10 colors.
 
-createText({
-  target: '#heading',
-  palette: 'neon',
-  duration: 9000
-})
-```
-
-`ambient.size` controls the radius of individual light pools (15–80%); `ambient.blur` controls their softness (0–100px). `createText` colors the **original text**, without inserting duplicate text nodes. One text effect can own an element at a time. Text effects do not support pointer lighting or projected glow; mount those on a separate element.
+`createText()` colors the original text. Use one text effect per element and mount pointer lighting or glow on a separate element.
 
 ## Hover and pointer lighting
 
-```js
-const card = createBorder({
-  target: '#card',
-  interaction: { mode: 'pointer', radius: 150, intensity: 0.8 }
-})
-
-card.update({ interaction: { radius: 200 } })
-```
-
-Use `'hover'` to illuminate the full surface while hovered; use `'pointer'` for a small light that follows the pointer. `radius` is 8–800 CSS px and `intensity` is 0–1. These effects are decorative and should not replace keyboard focus or touch affordances.
+Use `interaction: { mode: 'hover' }` to light the whole surface on hover, or `mode: 'pointer'` for light that follows the pointer. Set `radius` to 8–800 CSS pixels (default 140) and `intensity` to 0–1 (default 0.75).
 
 ## Synchronize effects
 
-```js
-createLightbar({ target: '#a', sync: 'page-lights' })
-createLightbar({ target: '#b', sync: { group: 'page-lights', offset: 0.5 } })
-```
-
-Effects with the same group ID share animation timing within a document. `offset` is a fraction of a cycle, between 0 and less than 1. Synchronization does not automatically copy palettes, duration, direction, or play/pause commands.
+Give effects the same `sync` group ID to share a clock within a document. For example, `sync: { group: 'page-lights', offset: 0.5 }` starts half a cycle ahead of `sync: 'page-lights'`. Set offsets from 0 to 0.999999. Each effect keeps its own palette, duration, direction, and play/pause state.
 
 ## Controller lifecycle
 
-```js
-const effect = createLightbar({ target: '#line' })
+| Member | What it does |
+| --- | --- |
+| `element` | The mounted effect element, or the original element for text |
+| `update(options)` | Changes settings in place |
+| `pause()` / `play()` | Pauses or resumes animation |
+| `getState()` | Returns `'playing'`, `'paused'`, or `'destroyed'` |
+| `destroy()` | Removes the effect and cleans up. Safe to call again. |
 
-effect.update({ speed: 1.5 })
-effect.pause()
-effect.play()
-effect.getState() // 'playing', 'paused', or 'destroyed'
-effect.destroy()
-```
-
-Updates are applied to the existing effect. Nested glow, ambient, interaction, and sync options can be patched without recreating it. Invalid updates leave the previous valid state intact where rollback succeeds. `target` and `surface` cannot be changed through `update()`; destroy and remount to change those.
-
-`destroy()` is safe to call repeatedly. Other methods should not be used on a destroyed controller.
+You can patch individual fields of existing `glow`, `ambient`, `interaction`, and `sync` options. Invalid settings throw and leave the previous settings in place. To change `target` or `surface`, destroy the effect and create a new one.
 
 ## Public imports and TypeScript
 
@@ -180,6 +97,4 @@ import { resolvePalette, resolveStops, createFlowGradient } from '@blcklab/rgbku
 import { getEffectiveDuration } from '@blcklab/rgbkun/motion'
 ```
 
-Public subpaths are `/core`, `/effects`, `/color`, `/motion`, and `/styles.css`. You don't need an adapter or a framework dependency. Importing RGBKun in server-side JavaScript is safe, but mounting an effect requires a browser document.
-
-The visual stylesheet respects `prefers-reduced-motion`. Effects are decorative (`aria-hidden` where applicable and no pointer capture), so keep your page's essential information readable without animation.
+Public subpaths are `/core`, `/effects`, `/color`, `/motion`, and `/styles.css`. See [Using RGBKun in your app](production.md) for server rendering and cleanup.
